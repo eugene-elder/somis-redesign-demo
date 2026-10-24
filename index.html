@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
+<meta name="theme-color" content="#2A1806">
 <meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Somis Nut House — Mobile Redesign Preview</title>
@@ -255,6 +256,11 @@ footer.ft small{font-size:10px;opacity:.5}
 .empty{text-align:center;padding:30px 0;color:var(--muted);font-size:13px}
 .toast{position:absolute;left:50%;top:70px;transform:translate(-50%,-20px);background:var(--b1);color:var(--gold);padding:10px 16px;border-radius:30px;font-size:12px;font-weight:600;z-index:90;opacity:0;transition:.3s;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* iOS rubber-band fix */
+html{background:#1a0f05;overscroll-behavior:none}
+body{min-height:100vh;min-height:100dvh;overscroll-behavior:none;background:#1a0f05}
+@media (max-width:600px){html,body{background:var(--d)}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute">
