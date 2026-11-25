@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>MOCK of the current Somis Nut House site, with the "Try our new website" bar</title>
+<style>
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f4efe6;color:#333}
+.mocknote{background:#fff3c4;border-bottom:1px dashed #c9902c;color:#7a5200;font:700 12px Arial,sans-serif;text-align:center;padding:6px}
+header{background:#fff;border-bottom:3px solid #6b3d14;padding:16px;text-align:center}
+header h1{margin:0;color:#6b3d14;font-size:30px;letter-spacing:1px}header p{margin:4px 0 0;color:#8b5a2b;font-style:italic}
+nav{background:#6b3d14;text-align:center;padding:8px;font:14px Arial,sans-serif}nav span{color:#fff;margin:0 10px;display:inline-block}
+main{max-width:960px;margin:20px auto;padding:0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.p{background:#fff;border:1px solid #ddd;padding:10px;text-align:center;font:13px Arial,sans-serif}.p .im{aspect-ratio:1;background:#eee center/cover;margin-bottom:6px}
+.p b{display:block;color:#6b3d14;margin-top:4px}.p button{margin-top:6px;background:#6b3d14;color:#fff;border:0;padding:6px 10px;font-size:12px}
+footer{background:#3b2410;color:#ddd;text-align:center;padding:18px;font:13px Arial,sans-serif;margin-top:30px}
+</style></head><body>
+<!-- the banner below is the same markup as banner-snippet.html -->
+<div id="snh-new-site-bar" role="region" aria-label="New website notice" style="background:#2A1806;color:#FFF4DF;font:14px/1.4 Arial,Helvetica,sans-serif;text-align:center;padding:7px 12px;position:relative;z-index:99999">
+  <strong style="color:#F2C14E">Try our new website!</strong>
+  <a href="../v1/index.html" style="color:#F2C14E;font-weight:bold;text-decoration:underline;margin:0 6px">new.somisnuthouse.com</a>
+  <span style="opacity:.85">The carts are separate, so finish checkout on the site you started on.</span>
+</div>
+<div class="mocknote">DEMO MOCK of the current site, drawn for this demo. It is not the real somisnuthouse.com and changes nothing there. In this demo the banner link opens the V1 demo; on the real site it goes to new.somisnuthouse.com.</div>
+<header><h1>SOMIS NUT HOUSE</h1><p>Nuts · Candy · Dried Fruit · Gifts</p></header>
+<nav><span>Home</span><span>Shop</span><span>Gifts</span><span>Photos</span><span>Policies</span><span>Contact Us</span><span>🛒 Cart (old site)</span></nav>
+<main><h2 style="color:#6b3d14">Products</h2><div class="grid" id="g"></div>
+<p style="font:13px Arial,sans-serif;color:#666">On the current site, each size and each salted, unsalted or raw version is listed as its own product, like the almonds above.</p></main>
+<footer>Somis Nut House · 4475 E Los Angeles Ave, Somis, CA 93066 · 805-386-1211</footer>
+<script>
+const L=[['Roasted Salted Almonds','1lb.',8.75,'almonds'],['Roasted Salted Almonds','1/2lb.',4.39,'almonds'],['Roasted No Salt Almonds','1lb.',8.75,'almonds'],['Roasted No Salt Almonds','1/2lb.',4.39,'almonds'],['Smoked Almonds','1/2lb.',5.89,'almonds'],['Smokehouse Almonds','1lb.',11.75,'almonds'],['Salted Deluxe Mixed Nuts','1lb.',12.45,'deluxe-mixed-nuts'],['No Salt Deluxe Mixed Nuts','1lb.',12.45,'deluxe-mixed-nuts']];
+document.getElementById('g').innerHTML=L.map(x=>`<div class="p"><div class="im" style="background-image:url(../v1/img/${x[3]}.jpg)"></div>${x[1]} ${x[0]}<b>$${x[2].toFixed(2)}</b><button disabled>Add to cart</button></div>`).join('');
+</script></body></html>

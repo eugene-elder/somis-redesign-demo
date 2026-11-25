@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="v1.css"><script src="products.js"></script><script src="v1.js"></script>
+<title>Order placed · Somis Nut House (V1 demo)</title></head><body>
+<main><h1>Thank you! Order <span id="no"></span> is in.</h1>
+<p><a class="btn gr" href="pick-list.html">📱 Pick list (phone)</a> <a class="btn ghost" href="pick-list.html?print=1">🖨️ Printable order</a></p>
+<div class="note warn"><b>Sample email, not sent.</b> This is what the customer's confirmation and the store's new-order email would look like. Real sending is on hold until the email and hosting setup is decided.</div>
+<div style="max-width:640px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden" id="email"></div>
+</main>
+<script>
+chrome('cart');
+const SAMPLE={no:'1101',date:'2026-11-25T15:00:00',gift:true,lines:[{slug:'almonds',style:'Smoked',size:'16 oz',price:11.75,qty:2},{slug:'the-big-wheel',style:'',size:(bySlug('the-big-wheel')||{options:[{}]}).options[0].size,price:(bySlug('the-big-wheel')||{options:[{price:0}]}).options[0].price,qty:1},{slug:'dried-turkish-apricots',style:'',size:'8 oz',price:5.89,qty:1}]};
+function getOrder(){let o=JSON.parse(localStorage.getItem('sv1order')||'null');if(!o){o=SAMPLE;o.sub=o.lines.reduce((a,l)=>a+l.price*l.qty,0);o.boxes=boxes(o.lines);o.ship=(o.boxes.own+o.boxes.shared)*9.95;o.sample=true}return o}
+const o=getOrder();$('#no').textContent='#'+o.no+(o.sample?' (sample)':'');
+$('#email').innerHTML=`<div style="background:#4A2C0B;color:#F2C14E;padding:14px 18px;font:700 20px 'Bebas Neue',Impact">SOMIS NUT HOUSE</div>
+<div style="padding:16px 18px;font-size:14px"><div style="color:var(--muted);font-size:12px">From: Somis Nut House &lt;orders@… <span class="ph">sender address TBD</span>&gt;<br>Subject: Your Somis Nut House order #${o.no}</div>
+<p>Hi Sample Buyer, thanks for your order! We'll pack it by hand and email tracking when it ships.</p>
+<table class="t"><tr><th>Item</th><th>Qty</th><th>Price</th></tr>${o.lines.map(l=>`<tr><td>${bySlug(l.slug).name}<br><small>${[l.style,l.size].filter(Boolean).join(' · ')}</small></td><td>${l.qty}</td><td>${money(l.price*l.qty)}</td></tr>`).join('')}
+<tr><td colspan="2">Shipping (${o.boxes.own+o.boxes.shared} boxes)</td><td>${money(o.ship)}</td></tr><tr><th colspan="2">Total</th><th>${money(o.sub+o.ship)}</th></tr></table>
+<p>Ship to: Sample Buyer, 123 Example St, Ventura, CA 93003${o.gift?' · 🎁 Gift':''}</p><p style="color:var(--muted);font-size:12px">Questions? Call 805-386-1211 · 4475 E Los Angeles Ave, Somis, CA 93066</p></div>`;
+</script></body></html>

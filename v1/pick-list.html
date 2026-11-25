@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="v1.css"><script src="products.js"></script><script src="v1.js"></script>
+<title>Pick list · Somis Nut House (V1 demo)</title>
+<style>
+.pick{max-width:560px;margin:auto}.pick h1{font-size:34px}.it{display:flex;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:14px;margin:10px 0;font-size:20px;border:2px solid var(--line);cursor:pointer}
+.it input{width:30px;height:30px;accent-color:var(--em);flex:none}.it .q{font:700 30px 'Bebas Neue',Impact;min-width:48px;text-align:center;background:var(--gold);border-radius:10px;color:var(--b1)}
+.it.done{opacity:.45;text-decoration:line-through}.it small{display:block;font-size:15px;color:var(--muted)}.aisle{font-weight:700;color:var(--b2);margin-top:16px;text-transform:uppercase;letter-spacing:1px;font-size:13px}
+@media print{.topbar,header.site,footer.site,.noprint{display:none!important}body{background:#fff}.it{border:1px solid #999;break-inside:avoid;padding:8px;font-size:16px}.it input{width:18px;height:18px}}
+</style></head><body>
+<main class="pick"><div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm ghost" href="order.html">← Order</a><button class="btn sm" onclick="print()">🖨️ Print</button></div>
+<h1>Pick list · order <span id="no"></span></h1><div id="meta"></div><div id="list"></div>
+<p class="noprint" style="color:var(--muted);font-size:13px">Built to read on a phone while walking the store: big text, tap an item to check it off. The same page prints on one sheet.</p></main>
+<script>
+chrome('cart');
+const SAMPLE={no:'1101',gift:true,lines:[{slug:'almonds',style:'Smoked',size:'16 oz',qty:2},{slug:'the-big-wheel',style:'',size:'',qty:1},{slug:'dried-turkish-apricots',style:'',size:'8 oz',qty:1}]};
+const o=JSON.parse(localStorage.getItem('sv1order')||'null')||SAMPLE;$('#no').textContent='#'+o.no;
+const b=boxes(o.lines);$('#meta').innerHTML=`<div class="note">📦 <b>${b.own+b.shared} box${b.own+b.shared==1?'':'es'}</b>: ${b.own} gift item${b.own==1?'':'s'} in ${b.own==1?'its':'their'} own box${b.own==1?'':'es'}${b.shared?`, ${b.shared} shared box for ${b.lb.toFixed(1)} lb`:''}${o.gift?' · 🎁 <b>Gift</b>: no prices in the box':''}<br>Ship to: Sample Buyer, Ventura, CA 93003</div>`;
+const groups={};o.lines.forEach(l=>{const p=bySlug(l.slug);(groups[p.cats[0]]=groups[p.cats[0]]||[]).push([l,p])});
+$('#list').innerHTML=Object.keys(groups).sort().map(g=>`<div class="aisle">${g}</div>`+groups[g].map(([l,p])=>`<label class="it"><input type="checkbox" onchange="this.parentNode.classList.toggle('done',this.checked)"><span class="q">${l.qty}×</span><span>${p.name}<small>${[l.style,l.size].filter(Boolean).join(' · ')||'standard'}${p.gift?' · own box':''}</small></span></label>`).join('')).join('');
+if(new URLSearchParams(location.search).get('print'))setTimeout(()=>print(),400);
+</script></body></html>

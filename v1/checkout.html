@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="v1.css"><script src="products.js"></script><script src="v1.js"></script>
+<title>Checkout · Somis Nut House (V1 demo)</title></head><body>
+<main><h1>Checkout</h1>
+<div class="note warn"><b>Demo:</b> no payment is taken and no email is sent. In the real store, saved cards come from the payment plugin already on the site (WooPayments; PayPal stays available).</div>
+<div class="layout"><div>
+<div class="panel"><div class="lbl">Ship to</div>
+ <p>Sample Buyer<br>123 Example St, Ventura, CA 93003 <span class="ph">placeholder address</span></p>
+ <label><input type="checkbox" id="gift"> This is a gift (add a note)</label>
+ <div class="lbl">Payment</div>
+ <label class="panel" style="display:flex;gap:10px;align-items:center;border:2px solid var(--em);margin-bottom:8px"><input type="radio" name="pay" checked> 💳 <b>Visa ending 4242</b> · saved card for returning buyers <span class="ph">demo card</span></label>
+ <label class="panel" style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><input type="radio" name="pay"> Use a different card</label>
+ <label class="panel" style="display:flex;gap:10px;align-items:center"><input type="radio" name="pay"> PayPal</label>
+</div></div>
+<aside class="panel" id="sum"></aside></div></main>
+<script>
+chrome('cart');
+const c=cart(),sub=c.reduce((a,l)=>a+l.price*l.qty,0),b=boxes(c),nb=b.own+b.shared,ship=nb*9.95;
+$('#sum').innerHTML=c.map(l=>`<div class="tot"><span>${l.qty}× ${bySlug(l.slug).name} <small style="color:var(--muted)">${[l.style,l.size].filter(Boolean).join(' · ')}</small></span><span>${money(l.price*l.qty)}</span></div>`).join('')+
+ `<div class="tot"><span>Shipping (${nb} box${nb==1?'':'es'}) <span class="ph">placeholder</span></span><span>${money(ship)}</span></div><div class="tot big"><span>Total</span><span>${money(sub+ship)}</span></div>
+ <button class="btn" style="width:100%;margin-top:10px" ${c.length?'':'disabled'} onclick="place()">Place order (demo, no charge)</button>`;
+function place(){const no=String(1100+Math.floor(Math.random()*800));localStorage.setItem('sv1order',JSON.stringify({no,date:new Date().toISOString(),lines:c,ship,sub,boxes:b,gift:$('#gift').checked}));saveCart([]);location.href='order.html'}
+</script></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>CUTOVER · Somis Nut House V1</title>
+<style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:860px;margin:auto;padding:18px;color:#2A1806;background:#fbf6ec}h1,h2,h3{color:#4A2C0B}blockquote{background:#fde3e3;border-left:5px solid #C8213F;margin:0;padding:6px 14px;border-radius:6px}table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #ead9bd;padding:6px 8px;text-align:left}code{background:#f3e6cc;padding:1px 4px;border-radius:4px}</style></head><body>
+<p><a href="../v1/guide.html">← V1 demo guide</a> · <a href="CUTOVER.md">raw .md</a></p><h1>Somis Nut House V1: switchover and cutover runbook (option b)</h1>
+<blockquote>
+<p><strong>STATUS: PLAN ONLY. Every live step below WAITS for three things:</strong>
+1. <strong>Hosting chosen</strong> (on hold until Eugene decides),
+2. <strong>A verified full backup</strong> of the current site taken <strong>that same day</strong>, and
+3. <strong>Chief of Staff approval</strong> for that specific step.</p>
+<p>Nothing here has been done to somisnuthouse.com, its DNS, hosting or email. The demo at
+https://eugene-elder.github.io/somis-redesign-demo/ is a mock-up only.</p>
+</blockquote>
+<h2>The plan in one paragraph</h2>
+<p>The new site goes live at a temporary address, <strong>new.somisnuthouse.com</strong>, on the new host. The old site stays at somisnuthouse.com with only a thin "Try our new website" bar added. The new site has a "Prefer the old site?" link in its top bar and footer. Both say the <strong>carts are separate</strong>: finish checkout on the site you started on. Later, at cutover, the main domain points to the new site, the old one moves briefly to old.somisnuthouse.com, then it is retired and old product URLs 301-redirect to the new ones.</p>
+<h2>Phase 1: switchover (both sites live)</h2>
+<h3>Step 0. Verified full backup (that day) — WAITS</h3>
+<ul>
+<li>Full backup of the current site: files (wp-content, uploads, plugins, themes, wp-config.php) <strong>and</strong> the database export, from cPanel or the host's backup tool.</li>
+<li><strong>Verify it</strong>: download it, check the archive opens and the SQL dump includes the <code>wp_posts</code>, <code>wp_postmeta</code>, <code>wp_options</code> and WooCommerce order tables, and note file sizes and the date/time.</li>
+<li>Store a copy off the server (not only on the same host).</li>
+<li>Note: IT Bot's earlier backup attempt was stuck at the cPanel login. That has to be solved first.</li>
+</ul>
+<h3>Step 1. Hosting chosen — WAITS</h3>
+<ul>
+<li>Eugene picks the host (and whether email lives there). Build the new WordPress + WooCommerce site there.</li>
+<li>Import products as <strong>one product with options</strong> (style and size), using <code>redirect-map.csv</code> and <code>DATA-REVIEW.md</code>.</li>
+<li>Payments: WooPayments and PayPal (same as today); WooCommerce Services stays off.</li>
+<li>Order email must be working and tested before launch (it depends on the email decision).</li>
+</ul>
+<h3>Step 2. DNS for the temporary address — WAITS</h3>
+<ul>
+<li>Add one record only: <code>new.somisnuthouse.com</code> → the new host (A or CNAME, as the host specifies). TTL 300.</li>
+<li>Do <strong>not</strong> touch the apex <code>somisnuthouse.com</code> A record, MX, SPF, DKIM or DMARC at this step.</li>
+<li>Today's DNS for reference (from IT Bot, Nov 18): A 107.161.23.47 (RamNode atlshared7), MX mail.expertdatasolutions.net, Azure DNS, SPF (that IP + MailChannels), default DKIM, DMARC p=none.</li>
+<li>SSL certificate issued for new.somisnuthouse.com on the new host.</li>
+</ul>
+<h3>Step 3. "Prefer the old site?" links on the new site — WAITS (built in demo)</h3>
+<ul>
+<li>Top bar and footer link to https://somisnuthouse.com/ with the separate-cart note. Already shown in the demo.</li>
+</ul>
+<h3>Step 4. Banner on the old site — WAITS</h3>
+<ul>
+<li>Only after the backup in Step 0 and approval.</li>
+<li>Paste <code>banner-snippet.html</code> into a free site-wide snippet (for example WPCode, Body location) or a free notice-bar plugin. No cookies, no pop-up, no theme edits.</li>
+<li>Check it on desktop and iPhone: home, a product, cart, checkout. Make sure it doesn't cover the menu or the checkout button.</li>
+<li>Undo: delete or deactivate the snippet.</li>
+</ul>
+<h3>Step 5. Testing while both are live</h3>
+<ul>
+<li>New site: every page loads; options, limits, cart, checkout up to payment; one real low-value test order end to end with a refund; order email arrives in a Gmail inbox; the pick list prints and reads on a phone.</li>
+<li>Old site: still takes orders normally with the banner on.</li>
+<li>Daily automated check runs on the new site (pages, products, cart, checkout, no real payment).</li>
+</ul>
+<h2>Phase 2: cutover (main domain to the new site) — WAITS</h2>
+<p>Do this on a quiet weekday morning, with a new verified backup of <strong>both</strong> sites taken that day.
+1. Move the old site to <code>old.somisnuthouse.com</code> (add that DNS record, then update the old WordPress Site URL / Home URL, or use the host's domain alias). Keep it read-only if possible.
+2. Point <code>somisnuthouse.com</code> and <code>www</code> at the new host. Change the new WordPress site URL from new.somisnuthouse.com to somisnuthouse.com (search-replace in the database).
+3. Load the 301 redirects from <code>redirect-map.csv</code> (old_path → new_path) with the free Redirection plugin (CSV import) or server rules. Category and page URLs are mostly unchanged; product URLs for sizes and versions go to the merged product with the right option preselected.
+4. Make <code>new.somisnuthouse.com</code> 301 to <code>somisnuthouse.com</code>.
+5. Swap the banner: the old site (now at old.) says "We've moved: shop at somisnuthouse.com".
+6. Leave MX and email DNS alone unless the email decision says otherwise.
+7. After about 2 to 4 weeks with no old-site orders: retire old.somisnuthouse.com (keep the final backup).</p>
+<h2>Testing after cutover</h2>
+<ul>
+<li>20 sample rows of <code>redirect-map.csv</code> return 301 to the right page and option (<code>curl -I</code>).</li>
+<li>Home, shop, product, cart and checkout work on desktop and iPhone; SSL valid on apex and www.</li>
+<li>A test order completes and its email arrives; Google Search Console sitemap resubmitted.</li>
+</ul>
+<h2>Rollback</h2>
+<ul>
+<li><strong>Banner problem</strong>: deactivate the snippet. The old site is otherwise unchanged.</li>
+<li><strong>New site problem during switchover</strong>: remove the banner and the new.somisnuthouse.com DNS record. Customers keep using the old site.</li>
+<li><strong>Cutover problem</strong>: point <code>somisnuthouse.com</code> back to 107.161.23.47 (the old host), restore the old site's URL settings (or the same-day backup), and turn the redirects off. With TTL at 300, most visitors are back within minutes to an hour.</li>
+<li>Orders placed on the new site during a rollback window are exported and handled by hand.</li>
+</ul>
+<h2>Approvals log</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Needs</th>
+<th>Approved by</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Backup verified</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1 Hosting chosen</td>
+<td>Eugene</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2 DNS new. record</td>
+<td>Chief of Staff</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4 Old-site banner</td>
+<td>Chief of Staff</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Cutover</td>
+<td>Chief of Staff</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></body></html>

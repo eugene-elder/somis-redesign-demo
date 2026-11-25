@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="v1.css"><script src="products.js"></script><script src="v1.js"></script>
+<title>Seasonal schedule · Somis Nut House (V1 demo)</title></head><body>
+<main><h1>Seasonal schedule <span class="ph">store-owner screen mock</span></h1>
+<p>Chocolate can't ship in hot weather. Each year the store hides chocolate items on one date and brings them back on another, automatically. On the real site this is a normal WordPress setting with a date, so nobody has to remember to do it.</p>
+<div class="panel" style="max-width:560px">
+ <label><input type="checkbox" id="en"> Hide chocolate items in hot months</label>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><label>Hide on (MM-DD)<input type="text" id="off"></label><label>Bring back on (MM-DD)<input type="text" id="on"></label></div>
+ <button class="btn sm" style="margin-top:10px" onclick="save()">Save</button>
+ <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+ <label><b>Preview the store as of a date</b> (demo only)<input type="date" id="dd"></label>
+ <div style="margin-top:8px"><button class="btn sm ghost" onclick="setD('2026-07-15')">Try July 15</button> <button class="btn sm ghost" onclick="setD('2026-11-25')">Try Nov 25</button> <button class="btn sm ghost" onclick="localStorage.removeItem('sv1date');load()">Use today</button></div>
+ <p id="st" style="font-weight:600"></p>
+</div>
+<h2 style="margin-top:20px">Items on the schedule (<span id="n"></span>)</h2><p style="color:var(--muted);font-size:14px">Picked automatically: chocolate categories plus clusters, bark, haystacks, cordials and sponge candy. Rebecca can add or remove items. <span class="ph">list to confirm with Rebecca</span></p>
+<div id="list" style="columns:2 260px;font-size:14px"></div></main>
+<script>
+chrome('');
+function load(){const r=seasonRule();$('#en').checked=r.enabled;$('#off').value=r.off;$('#on').value=r.on;$('#dd').value=demoDate();
+ $('#st').innerHTML=chocolateHidden()?'<span class="bad">On '+demoDate()+' chocolate is HIDDEN from the shop.</span> <a href="shop.html?c=Candy">See the shop</a>':'<span class="ok">On '+demoDate()+' chocolate is SHOWING in the shop.</span> <a href="shop.html?c=Candy">See the shop</a>'}
+function save(){localStorage.setItem('sv1season',JSON.stringify({enabled:$('#en').checked,off:$('#off').value,on:$('#on').value}));toast('Saved (this browser only)');load()}
+function setD(d){localStorage.setItem('sv1date',d);load()}
+$('#dd').onchange=e=>setD(e.target.value);
+const S=P.filter(p=>p.seasonal);$('#n').textContent=S.length;$('#list').innerHTML=S.map(p=>`<div>🍫 ${p.name}</div>`).join('');load();
+</script></body></html>

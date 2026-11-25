@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="v1.css"><script src="products.js"></script><script src="v1.js"></script>
+<title>Somis Nut House · New site (V1 demo)</title></head><body>
+<main>
+ <section style="background:linear-gradient(135deg,#4A2C0B,#2A1806);color:#FFF4DF;border-radius:20px;padding:28px 24px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center" class="hero">
+  <div><div style="color:#ffd98a;font-size:15px">Fresh roasted in Somis since way back</div>
+  <h1 style="color:#F2C14E;font-size:52px;line-height:.95">Nuts, candy &amp; dried fruit,<br>your way</h1>
+  <p>Pick salted, unsalted, raw or a flavor, then the size: 8, 16 or 32 oz on one page.</p>
+  <a class="btn" href="shop.html">Shop now</a> <a class="btn gr" href="shop.html?c=Gifts">Gift baskets</a></div>
+  <div style="aspect-ratio:1;border-radius:16px;background:url(img/deluxe-mixed-nuts.jpg) center/cover"></div>
+ </section>
+ <div id="seasonnote"></div>
+ <h2 style="margin-top:22px">Welcome back <span class="ph">sample returning buyer</span></h2>
+ <div class="panel" id="lastorder"></div>
+ <h2 style="margin-top:22px">Customer favorites</h2>
+ <div class="grid" id="feat"></div>
+</main>
+<script>
+chrome('home');
+$('#seasonnote').innerHTML=chocolateHidden()?'<div class="note">☀️ Chocolates are resting for the hot months and come back in November.</div>':'<div class="note">🍫 Chocolates are back for the season. They ship only in cooler months.</div>';
+$('#lastorder').innerHTML=`<b>Your last order</b> #${LAST_ORDER.no} · ${LAST_ORDER.date}<div id="lo"></div><a class="btn sm ghost" href="cart.html">Open cart to reorder everything</a>`;
+$('#lo').innerHTML=LAST_ORDER.lines.map((l,i)=>{const p=bySlug(l.slug),n=nowPrice(l);return `<div class="line"><div class="th" style="background-image:url(${p.img})"></div><div>${p.name}<small>${[l.style,l.size].filter(Boolean).join(' · ')} · paid ${money(l.paid)} · now ${money(n)}</small>${chg(l.paid,n)}</div><button class="btn sm" ${visible(p)?'':'disabled title="Out of season"'} onclick="addToCart('${l.slug}','${l.style}','${l.size}',${l.qty})&&toast('Added to cart')">Add</button></div>`}).join('');
+$('#feat').innerHTML=['almonds','pistachios','deluxe-mixed-nuts','cashews','dark-chocolate-pecan-turtles','the-big-wheel','dried-turkish-apricots','sesame-sticks'].map(bySlug).filter(p=>p&&visible(p)).map(card).join('');
+</script>
+<style>@media(max-width:760px){.hero{grid-template-columns:1fr!important}.hero h1{font-size:38px!important}}</style>
+</body></html>
