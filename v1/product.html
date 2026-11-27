@@ -16,7 +16,7 @@ function draw(){if(!sz||!opt(st,sz))sz=sizes.find(z=>opt(st,z))||sizes[0];const 
  $('#pd').innerHTML=`<div class="pd"><div class="im" style="background-image:url(${p.img})"></div><div>
  <div style="color:var(--muted);font-size:13px">${p.cats.join(' · ')}</div><h1>${p.name}</h1>
  <div class="price">${o?money(o.price):'n/a'}</div>
- ${lo?`<div style="margin:4px 0">Your last order: ${[lo.style,lo.size].filter(Boolean).join(' · ')} at ${money(lo.paid)} ${(lo.style||'')==st&&(!lo.size||lo.size==sz)?chg(lo.paid,o.price):''}</div>`:''}
+ ${lo?`<div style="margin:4px 0"><span class="ph">Proposed, to confirm with Rebecca</span><br>Your last order: ${[lo.style,lo.size].filter(Boolean).join(' · ')} at ${money(lo.paid)} ${(lo.style||'')==st&&(!lo.size||lo.size==sz)?chg(lo.paid,o.price):''}</div>`:''}
  <p>${p.desc||''}</p>
  ${styles.length>1||styles[0]?`<div class="lbl">Style</div><div class="chips">${styles.map(s=>`<button class="chip ${s==st?'on':''}" onclick="st='${s}';draw()">${s||'Regular'}</button>`).join('')}</div>`:''}
  <div class="lbl">Size</div><div class="chips">${sizes.map(z=>{const x=opt(st,z);return `<button class="chip ${z==sz?'on':''}" ${x?'':'disabled'} onclick="sz='${z}';draw()">${z}${x&&!x.instock?' (out)':''}</button>`}).join('')}</div>

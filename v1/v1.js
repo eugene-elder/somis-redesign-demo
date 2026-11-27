@@ -45,9 +45,9 @@ function chrome(active){
  document.body.prepend(h);document.body.prepend(top);
  const f=document.createElement('footer');f.className='site';
  f.innerHTML=`<div class="in">
- <div><h4>Somis Nut House</h4>4475 E Los Angeles Ave, Somis, CA 93066<br>805-386-1211 · Open daily 9AM–5PM</div>
+ <div><h4>Somis Nut House</h4>4475 E Los Angeles Ave, Somis, CA 93066<br>805-386-1211</div>
  <div><h4>Old site</h4><a href="${OLD_SITE}" id="oldsite-foot">Prefer the old site?</a><br><small>The old and new sites have separate carts. Finish checkout on the site you started on.</small></div>
- <div class="seals"><h4>Trust &amp; safety</h4>
+ <div class="seals"><h4>Trust &amp; safety</h4><span class="ph" style="align-self:flex-start">Proposed, to confirm with Rebecca</span>
   <div class="seal"><b>TrustedSite</b> seal (free plan) <span class="ph">placeholder</span></div>
   <div class="seal"><b>Norton Safe Web</b>: site rated safe</div>
   <div class="seal"><b>McAfee</b>: review requested <span class="ph">placeholder</span></div></div>
