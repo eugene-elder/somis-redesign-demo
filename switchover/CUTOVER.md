@@ -21,8 +21,10 @@ The new site goes live at a temporary address, **new.somisnuthouse.com**, on the
 
 ### Step 1. Hosting chosen — WAITS
 - Eugene picks the host (and whether email lives there). Build the new WordPress + WooCommerce site there.
-- Import products as **one product with options** (style and size), using `redirect-map.csv` and `DATA-REVIEW.md`.
-- Payments: WooPayments and PayPal (same as today); WooCommerce Services stays off.
+- Import products as **one product with options** (variety or flavor, and size), using `redirect-map.csv` and `DATA-REVIEW.md`. Import products only, not customers.
+- Payments: a card processor that deposits straight to the bank (e.g. WooPayments or Stripe), to confirm with Eugene. No PayPal (Rebecca, Nov 27, 2026).
+- Shipping: enable WooCommerce Shipping (shown today as "WooCommerce Services", installed but off) for labels. Checkout rates come from the shipping software by weight and ZIP, with zones West (CA, NV, OR, AZ), all other states, and Alaska & Hawaii. No free shipping. No international or military addresses; US territories OK. Store pickup has no shipping charge.
+- **No account import:** start fresh. Customer accounts are NOT carried over from the old site (Rebecca, Nov 27, 2026: many address problems). Old orders stay in the old site's backup.
 - Order email must be working and tested before launch (it depends on the email decision).
 
 ### Step 2. DNS for the temporary address — WAITS

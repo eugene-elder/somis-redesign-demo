@@ -10,7 +10,7 @@
  </section>
  <div id="seasonnote"></div>
  <h2 style="margin-top:22px">Welcome back <span class="ph">sample returning buyer</span></h2>
- <p><span class="ph">Proposed, to confirm with Rebecca</span> Welcome back, "Your last order" panel and price-change arrows.</p>
+ <p><span class="ok-tag">Approved by Rebecca, Nov 27</span> Welcome back, one-click reorder and price-change arrows.</p>
  <div class="panel" id="lastorder"></div>
  <h2 style="margin-top:22px">Customer favorites</h2>
  <div class="grid" id="feat"></div>
@@ -18,7 +18,7 @@
 <script>
 chrome('home');
 $('#seasonnote').innerHTML=chocolateHidden()?'<div class="note">☀️ Chocolates are resting for the hot months and come back in November.</div>':'<div class="note">🍫 Chocolates are back for the season. They ship only in cooler months.</div>';
-$('#lastorder').innerHTML=`<b>Your last order</b> #${LAST_ORDER.no} · ${LAST_ORDER.date}<div id="lo"></div><a class="btn sm ghost" href="cart.html">Open cart to reorder everything</a>`;
+$('#lastorder').innerHTML=`<b>Your last order</b> #${LAST_ORDER.no} · ${LAST_ORDER.date}<div id="lo"></div><button class="btn sm gr" id="reorder-home" onclick="reorderAll()&&(location.href='cart.html')">↻ Reorder all (one click)</button>`;
 $('#lo').innerHTML=LAST_ORDER.lines.map((l,i)=>{const p=bySlug(l.slug),n=nowPrice(l);return `<div class="line"><div class="th" style="background-image:url(${p.img})"></div><div>${p.name}<small>${[l.style,l.size].filter(Boolean).join(' · ')} · paid ${money(l.paid)} · now ${money(n)}</small>${chg(l.paid,n)}</div><button class="btn sm" ${visible(p)?'':'disabled title="Out of season"'} onclick="addToCart('${l.slug}','${l.style}','${l.size}',${l.qty})&&toast('Added to cart')">Add</button></div>`}).join('');
 $('#feat').innerHTML=['almonds','pistachios','deluxe-mixed-nuts','cashews','dark-chocolate-pecan-turtles','the-big-wheel','dried-turkish-apricots','sesame-sticks'].map(bySlug).filter(p=>p&&visible(p)).map(card).join('');
 </script>

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="v1.css"><script src="products.js"></script><script src="v1.js"></script>
 <title>Product · Somis Nut House (V1 demo)</title></head><body>
 <main><div id="pd"></div>
-<div class="note" style="margin-top:20px"><b>V1 change:</b> on the old site, every size and every salted, unsalted or raw version is a separate product. Here they're options on one product. Old links redirect to the matching option (see the <a href="../switchover/redirect-map.csv">redirect map</a>).</div></main>
+<div class="note" style="margin-top:20px"><b>V1 change:</b> on the old site, every size and every variety (raw, roasted and salted, roasted no salt, flavors) is a separate product. Here each item is one listing: pick the variety, then the size (confirmed by Rebecca, Nov 27, 2026). Old links redirect to the matching option (see the <a href="../switchover/redirect-map.csv">redirect map</a>).</div></main>
 <script>
 chrome('shop');
 const p=bySlug(new URLSearchParams(location.search).get('p'))||bySlug('almonds');
@@ -12,18 +12,22 @@ function opt(s,z){return p.options.find(o=>(o.style||'')==s&&o.size==z)}
 function draw(){if(!sz||!opt(st,sz))sz=sizes.find(z=>opt(st,z))||sizes[0];const o=opt(st,sz);
  const inCart=qtyOf(p.slug),room=p.limit?p.limit-inCart:99;q=Math.max(1,Math.min(q,Math.max(room,1)));
  const lo=LAST_ORDER.lines.find(l=>l.slug==p.slug);
- const off=!visible(p);
- $('#pd').innerHTML=`<div class="pd"><div class="im" style="background-image:url(${p.img})"></div><div>
+ const off=!visible(p),other=p.kind=='basket'?basketIn():null,blocked=other&&other.slug!=p.slug,nop=o&&o.price==null;
+ $('#pd').innerHTML=`<div class="pd"><div class="im" style="background-image:url(${p.img})">${p.img?'':'<div style="padding:40%;text-align:center;color:var(--muted)">photo to come</div>'}</div><div>
  <div style="color:var(--muted);font-size:13px">${p.cats.join(' · ')}</div><h1>${p.name}</h1>
- <div class="price">${o?money(o.price):'n/a'}</div>
- ${lo?`<div style="margin:4px 0"><span class="ph">Proposed, to confirm with Rebecca</span><br>Your last order: ${[lo.style,lo.size].filter(Boolean).join(' · ')} at ${money(lo.paid)} ${(lo.style||'')==st&&(!lo.size||lo.size==sz)?chg(lo.paid,o.price):''}</div>`:''}
+ ${p.new_item?'<div class="note">New item from Rebecca\'s Nov 27 list. Not in the current online catalog yet. <span class="ph">price to confirm</span></div>':''}
+ ${p.confirm?`<div class="note"><span class="ph">to confirm</span> ${p.confirm} Treated as a box for now (up to 8 per order).</div>`:''}
+ <div class="price" id="price">${o?priceTxt(o.price):'n/a'}</div>
+ ${lo&&o&&o.price!=null?`<div style="margin:4px 0">${APPROVED}<br>Your last order: ${[lo.style,lo.size].filter(Boolean).join(' · ')} at ${money(lo.paid)} ${(lo.style||'')==st&&(!lo.size||lo.size==sz)?chg(lo.paid,o.price):''}</div>`:''}
  <p>${p.desc||''}</p>
- ${styles.length>1||styles[0]?`<div class="lbl">Style</div><div class="chips">${styles.map(s=>`<button class="chip ${s==st?'on':''}" onclick="st='${s}';draw()">${s||'Regular'}</button>`).join('')}</div>`:''}
- <div class="lbl">Size</div><div class="chips">${sizes.map(z=>{const x=opt(st,z);return `<button class="chip ${z==sz?'on':''}" ${x?'':'disabled'} onclick="sz='${z}';draw()">${z}${x&&!x.instock?' (out)':''}</button>`}).join('')}</div>
- ${p.limit?`<div class="note warn">Limit <b>${p.limit}</b> per order. Each one ships in its own box. ${p.limit_src=='placeholder'?'<span class="ph">placeholder limit, Rebecca to set</span>':'(same limit as the current site)'}${inCart?` You have ${inCart} in your cart.`:''}</div>`:''}
+ ${styles.length>1||styles[0]?`<div class="lbl">Variety / flavor</div><div class="chips" id="styles">${styles.map(s=>`<button class="chip ${s==st?'on':''}" onclick="st='${s.replace(/'/g,"\\'")}';draw()">${s||'Regular'}</button>`).join('')}</div>`:''}
+ <div class="lbl">Size</div><div class="chips" id="sizes">${sizes.map(z=>{const x=opt(st,z);return `<button class="chip ${z==sz?'on':''}" ${x?'':'disabled'} onclick="sz='${z}';draw()">${z}${x&&!x.instock?' (out)':''}</button>`}).join('')}</div>
+ ${p.kind=='basket'?`<div class="note warn" id="limitnote">Gift baskets: <b>1 per order</b>, and only one basket per order. Other non-basket items are fine. It ships in its own box.${inCart?' This basket is in your cart.':''}</div>`:''}
+ ${p.kind=='box'?`<div class="note" id="limitnote">Gift boxes: order up to <b>8</b>.${inCart?` You have ${inCart} in your cart.`:''}</div>`:''}
+ ${blocked?`<div class="err" id="basketblock">One gift basket per order. ${other.name} is already in your cart. Remove it first if you'd rather have this one.</div>`:''}
  ${off?`<div class="note">☀️ Out of season: chocolate doesn't ship in hot weather. It's back on ${seasonRule().on.replace('-','/')}.</div>`:''}
- <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap"><div class="qty"><button onclick="q=Math.max(1,q-1);draw()">−</button><span>${q}</span><button id="plus" onclick="q++;draw()" ${p.limit&&q>=room?'disabled':''}>+</button></div>
- <button class="btn" id="add" ${!o||!o.instock||off||room<=0?'disabled':''} onclick="if(addToCart(p.slug,st,sz,q)){toast('Added to cart');draw()}">${room<=0?'Limit reached':!o||!o.instock?'Out of stock':'Add to cart · '+money(o.price*q)}</button></div>
+ <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap"><div class="qty"><button onclick="q=Math.max(1,q-1);draw()">−</button><span id="qv">${q}</span><button id="plus" onclick="q++;draw()" ${p.limit&&q>=room?'disabled':''}>+</button></div>
+ <button class="btn" id="add" ${!o||!o.instock||off||room<=0||blocked||nop?'disabled':''} onclick="if(addToCart(p.slug,st,sz,q)){toast('Added to cart');draw()}">${blocked?'One basket per order':room<=0?'Limit reached':!o||!o.instock?'Out of stock':nop?'Price to confirm':'Add to cart · '+money(o.price*q)}</button></div>
  </div></div>`}
 draw();
 </script></body></html>

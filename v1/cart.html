@@ -8,17 +8,21 @@
  <aside class="panel" id="last"></aside></div></main>
 <script>
 chrome('cart');
-function setQ(i,d){const c=cart(),l=c[i],p=bySlug(l.slug);if(d>0&&p.limit&&qtyOf(l.slug,c)>=p.limit){toast(`Limit ${p.limit} per order`);return}l.qty+=d;if(l.qty<1)c.splice(i,1);saveCart(c);draw()}
-function addAll(){let n=0;LAST_ORDER.lines.forEach(l=>{const p=bySlug(l.slug);if(visible(p)&&addToCart(l.slug,l.style,l.size,l.qty))n++});toast(n+' items added');draw()}
-function draw(){const c=cart();
- $('#lines').innerHTML=c.length?c.map((l,i)=>{const p=bySlug(l.slug);return `<div class="line"><div class="th" style="background-image:url(${p.img})"></div><div><a href="product.html?p=${p.slug}" style="color:inherit">${p.name}</a><small>${[l.style,l.size].filter(Boolean).join(' · ')} · ${money(l.price)} each${p.limit?` · limit ${p.limit}/order`:''}</small>${p.gift?'<small>📦 ships in its own box</small>':''}</div>
- <div style="text-align:right"><b>${money(l.price*l.qty)}</b><div class="qty" style="margin-top:4px"><button onclick="setQ(${i},-1)">−</button><span>${l.qty}</span><button onclick="setQ(${i},1)">+</button></div></div></div>`}).join(''):'<p>Your cart is empty. <a href="shop.html">Go shopping</a>, or reorder from your last order →</p>';
- const sub=c.reduce((a,l)=>a+l.price*l.qty,0),b=boxes(c),nb=b.own+b.shared,ship=nb*9.95;
+function setQ(i,d){const c=cart(),l=c[i],p=bySlug(l.slug);if(d>0&&p.limit&&qtyOf(l.slug,c)>=p.limit){toast(p.kind=='basket'?'Gift baskets: 1 per order':`Up to ${p.limit} per order`);return}l.qty+=d;if(l.qty<1)c.splice(i,1);saveCart(c);draw()}
+function addAll(){reorderAll();draw()}
+function setSt(v){localStorage.setItem('sv1state',v);draw()}
+function draw(){const c=cart(),st=localStorage.getItem('sv1state')||'CA',z=zoneOf(st);
+ $('#lines').innerHTML=c.length?c.map((l,i)=>{const p=bySlug(l.slug);return `<div class="line"><div class="th" style="background-image:url(${p.img})"></div><div><a href="product.html?p=${p.slug}" style="color:inherit">${p.name}</a><small>${[l.style,l.size].filter(Boolean).join(' · ')} · ${money(l.price)} each${p.kind=='basket'?' · 1 basket per order':p.kind=='box'?' · up to 8':''}</small>${p.kind=='basket'?'<small>📦 ships in its own box</small>':''}</div>
+ <div style="text-align:right"><b>${money(l.price*l.qty)}</b><div class="qty" style="margin-top:4px"><button onclick="setQ(${i},-1)">−</button><span>${l.qty}</span><button class="cplus" onclick="setQ(${i},1)">+</button></div></div></div>`}).join(''):'<p>Your cart is empty. <a href="shop.html">Go shopping</a>, or reorder your last order in one click →</p>';
+ const sub=c.reduce((a,l)=>a+l.price*l.qty,0),b=boxes(c),nb=b.own+b.shared,ship=shipCost(c,st,false);
  $('#sum').innerHTML=`<div class="tot"><span>Subtotal</span><b>${money(sub)}</b></div>
- <div class="tot"><span>Boxes: ${nb} ${b.own?`(${b.own} gift item${b.own>1?'s':''} in ${b.own>1?'their':'its'} own box${b.own>1?'es':''}${b.shared?` + ${b.shared} shared box${b.shared>1?'es':''} for ${b.lb.toFixed(1)} lb of smaller items`:''})`:''}</span><span></span></div>
- <div class="tot"><span>Shipping, estimated per box by weight and ZIP <span class="ph">placeholder rate</span></span><b>${c.length?money(ship):'$0.00'}</b></div>
- <div class="tot big"><span>Total</span><span>${money(sub+(c.length?ship:0))}</span></div>
+ <div class="tot"><span>Boxes: ${nb}${b.own?` (gift basket in its own box${b.shared?' + 1 box for everything else':''})`:''}</span><span></span></div>
+ ${b.big?'<div class="note">This order is over 25 lb, so it may ship in 2 boxes. The shipping software works that out.</div>':''}
+ <div class="lbl">Shipping to</div><select id="shipstate" onchange="setSt(this.value)">${stateOptions(st)}</select>
+ <div class="tot"><span>Zone: <b id="zone">${ZONES[z].name}</b><br><span class="ph">example rate; real rate from shipping software by weight and ZIP</span></span><b id="shipamt">${money(ship)}</b></div>
+ <small style="color:var(--muted)">Picking up at the Somis shop? Choose store pickup at checkout and there's no shipping charge.</small>
+ <div class="tot big"><span>Total</span><span>${money(sub+ship)}</span></div>
  <a class="btn" style="width:100%;margin-top:10px" href="checkout.html" ${c.length?'':'onclick="return false" disabled'}>Checkout</a>`;
- $('#last').innerHTML=`<b>Your last order</b> <span class="ph">Proposed, to confirm with Rebecca</span><br><small style="color:var(--muted)">#${LAST_ORDER.no} · ${LAST_ORDER.date} <span class="ph">sample</span></small>`+LAST_ORDER.lines.map(l=>{const p=bySlug(l.slug),n=nowPrice(l),ok=visible(p);return `<div class="line" style="grid-template-columns:44px 1fr auto"><div class="th" style="width:44px;height:44px;background-image:url(${p.img})"></div><div style="font-size:14px">${p.name}<small>${[l.style,l.size].filter(Boolean).join(' · ')} ×${l.qty}</small>${chg(l.paid,n)}<small>now ${money(n)}</small></div><button class="btn sm" ${ok?'':'disabled title="Out of season"'} onclick="addToCart('${l.slug}','${l.style}','${l.size}',${l.qty})&&(toast('Added'),draw())">+ Add</button></div>`}).join('')+`<button class="btn gr" style="width:100%;margin-top:10px" onclick="addAll()">Add all to cart</button>`}
+ $('#last').innerHTML=`<b>Your last order</b> ${APPROVED}<br><small style="color:var(--muted)">#${LAST_ORDER.no} · ${LAST_ORDER.date} <span class="ph">sample</span></small><button class="btn gr" id="reorder" style="width:100%;margin:10px 0" onclick="addAll()">↻ Reorder all (one click)</button>`+LAST_ORDER.lines.map(l=>{const p=bySlug(l.slug),n=nowPrice(l),ok=visible(p);return `<div class="line" style="grid-template-columns:44px 1fr auto"><div class="th" style="width:44px;height:44px;background-image:url(${p.img})"></div><div style="font-size:14px">${p.name}<small>${[l.style,l.size].filter(Boolean).join(' · ')} ×${l.qty}</small>${chg(l.paid,n)}<small>now ${money(n)}</small></div><button class="btn sm" ${ok?'':'disabled title="Out of season"'} onclick="addToCart('${l.slug}','${l.style}','${l.size}',${l.qty})&&(toast('Added'),draw())">+ Add</button></div>`}).join('')}
 draw();
 </script></body></html>
