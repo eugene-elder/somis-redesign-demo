@@ -1,0 +1,145 @@
+/* Shared styles for the Happy Holidays concept mock-ups. Demo only. */
+*{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* —— Demo-only note and concept switcher —— */
+.demo-note{
+  position:relative;z-index:30;
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;
+  background:#1a1208;color:#f3e6cc;font:600 11px/1.4 Poppins,system-ui,sans-serif;
+  letter-spacing:.4px;text-align:center;padding:7px 12px;
+}
+.demo-note b{color:#F2C14E;font-weight:700}
+.demo-note nav{display:flex;gap:4px;flex-wrap:wrap}
+.demo-note nav a{
+  color:#f3e6cc;text-decoration:none;padding:2px 9px;border-radius:999px;
+  border:1px solid transparent;font-weight:600;
+}
+.demo-note nav a:hover{border-color:#F2C14E;color:#F2C14E}
+.demo-note nav a.on{background:#F2C14E;color:#2A1806;border-color:#F2C14E}
+
+/* —— String lights —— */
+.lights{position:relative;z-index:6;height:56px;pointer-events:none;overflow:hidden}
+.lights .wire{
+  position:absolute;left:-2%;right:-2%;top:8px;height:28px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 28' preserveAspectRatio='none'><path d='M0 8 Q 50 26 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8 T 1100 8 T 1200 8' fill='none' stroke='%232a4a22' stroke-width='2.2'/></svg>") center/100% 100% no-repeat;
+}
+.lights i{
+  position:absolute;top:22px;width:11px;height:16px;margin-left:-5px;
+  border-radius:5px 5px 7px 7px;
+  box-shadow:0 0 8px 2px currentColor,0 0 16px currentColor;
+  animation:glow 1.6s ease-in-out infinite alternate;
+}
+.lights i:nth-child(odd){animation-delay:.8s}
+.lights i:before{
+  content:"";position:absolute;left:50%;top:-6px;width:2px;height:6px;
+  margin-left:-1px;background:#2a4a22;
+}
+.lights i.r{color:#e23a3a;background:radial-gradient(circle at 35% 30%,#ff8d8d,#c41212)}
+.lights i.g{color:#3cbf5c;background:radial-gradient(circle at 35% 30%,#9dffb0,#157a2c)}
+.lights i.y{color:#f2c14e;background:radial-gradient(circle at 35% 30%,#ffe9a3,#d4a017)}
+.lights i.w{color:#fff4df;background:radial-gradient(circle at 35% 30%,#fff,#e8d7a0)}
+@keyframes glow{from{filter:brightness(.65);opacity:.7}to{filter:brightness(1.25);opacity:1}}
+
+/* —— Snow —— */
+.snow-host{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.flake{position:absolute;top:-24px;color:#fff;text-shadow:0 0 6px rgba(255,255,255,.6);animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translate3d(0,-10px,0) rotate(0)}
+  100%{transform:translate3d(var(--drift,20px),110vh,0) rotate(360deg)}
+}
+
+/* —— Mini site previews (old vs new look) —— */
+.mini{height:100%;overflow:hidden;font-size:11px;line-height:1.25;pointer-events:none;user-select:none}
+.mini h1,.mini h2{margin:0}
+
+.mini-old{background:#f4efe6;color:#333;font-family:Georgia,'Times New Roman',serif}
+.mini-old header{background:#fff;border-bottom:3px solid #6b3d14;padding:10px 8px 8px;text-align:center}
+.mini-old header h1{
+  font-family:Georgia,'Times New Roman',serif!important;font-style:normal!important;
+  color:#6b3d14!important;font-size:22px!important;letter-spacing:1.4px!important;
+  font-weight:700!important;line-height:1.1!important;margin:0!important;
+  text-transform:none!important;text-shadow:none!important
+}
+.mini-old header p{margin:2px 0 0;color:#8b5a2b;font-style:italic;font-size:10px;font-family:Georgia,'Times New Roman',serif}
+.mini-old nav{background:#6b3d14;color:#fff;text-align:center;padding:6px 4px;font:10px/1 Arial,sans-serif;letter-spacing:.2px}
+.mini-old nav span{margin:0 6px;display:inline-block}
+.mini-old .mini-body{padding:10px 12px}
+.mini-old .mini-body h2{
+  font-family:Georgia,'Times New Roman',serif!important;font-style:normal!important;
+  color:#6b3d14!important;font-size:15px!important;margin:0 0 8px!important;
+  letter-spacing:0!important;text-transform:none!important;font-weight:700!important
+}
+.mini-old .mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
+.mini-old .p{background:#fff;border:1px solid #ddd;padding:6px;text-align:center;font:9px/1.25 Arial,sans-serif;color:#333}
+.mini-old .p .im{aspect-ratio:1;background:#eee center/cover;margin-bottom:4px}
+.mini-old .p b{display:block;color:#6b3d14;margin-top:2px;font-size:10px}
+.mini-old .p .btn{display:inline-block;margin-top:4px;background:#6b3d14;color:#fff;border:0;padding:3px 7px;font:9px Arial,sans-serif;min-width:0;width:auto;border-radius:0;box-shadow:none;transform:none}
+
+.mini-new{background:#fbf6ec;color:#2A1806;font-family:Poppins,system-ui,sans-serif}
+.mini-new header{
+  background:#4A2C0B;color:#FFF4DF;display:flex;align-items:center;gap:10px;
+  padding:7px 10px;box-shadow:0 2px 8px rgba(0,0,0,.2)
+}
+.mini-new .brand{display:flex;align-items:center;gap:6px;color:#F2C14E}
+.mini-new .mk{width:22px;height:22px;border-radius:50%;background:radial-gradient(#F7D774,#C9902C);flex:none}
+.mini-new .brand b{font-family:'Bebas Neue',Impact,sans-serif;font-size:16px;line-height:.9;letter-spacing:1px;font-weight:400}
+.mini-new .brand b i{display:block;font:600 6px/1 Poppins,sans-serif;letter-spacing:2px;color:#FFF4DF;font-style:normal}
+.mini-new nav{margin-left:auto;display:flex;gap:2px}
+.mini-new nav span{color:#FFF4DF;padding:4px 8px;border-radius:12px;font-size:9px;font-weight:500}
+.mini-new nav span.on{background:rgba(242,193,78,.22);color:#F2C14E}
+.mini-new .hero{
+  margin:8px 10px 0;background:linear-gradient(135deg,#4A2C0B,#2A1806);color:#FFF4DF;
+  border-radius:12px;padding:12px;display:grid;grid-template-columns:1.2fr .9fr;gap:8px;align-items:center
+}
+.mini-new .hero h1{
+  font-family:'Bebas Neue',Impact,sans-serif!important;color:#F2C14E!important;
+  font-size:20px!important;line-height:.95!important;font-weight:400!important;
+  letter-spacing:.4px!important;margin:0!important;text-transform:none!important;text-shadow:none!important
+}
+.mini-new .hero p{margin:4px 0 0;font-size:8px;opacity:.9}
+.mini-new .pill{display:inline-block;margin-top:6px;background:#E8590C;color:#fff;border-radius:12px;padding:4px 9px;font:600 8px Poppins,sans-serif}
+.mini-new .hero-im{aspect-ratio:1;border-radius:8px;background:#f3e6cc center/cover}
+.mini-new .mini-body{padding:8px 10px}
+.mini-new .mini-body h2{
+  font-family:'Bebas Neue',Impact,sans-serif!important;font-size:14px!important;color:#4A2C0B!important;
+  letter-spacing:.4px!important;font-weight:400!important;margin:0 0 6px!important;text-transform:none!important
+}
+.mini-new .mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:7px}
+.mini-new .p{background:#fff;border-radius:9px;overflow:hidden;box-shadow:0 3px 8px rgba(74,44,11,.1);font-size:8px}
+.mini-new .p .im{aspect-ratio:1;background:#f3e6cc center/cover}
+.mini-new .p .bd{padding:5px 6px 7px}
+.mini-new .p h3{margin:0;font-size:9px;font-weight:600;line-height:1.2}
+.mini-new .p .pr{font-weight:700;color:#4A2C0B;font-size:9px}
+.mini-new .p .opts{color:#7a6350;font-size:7px}
+
+/* —— Shared choice buttons —— */
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 16px 8px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+  font:600 15px Poppins,system-ui,sans-serif;padding:12px 22px;min-width:220px;text-align:center;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-new{background:#E8590C;color:#fff;border-radius:24px;box-shadow:0 6px 16px rgba(232,89,12,.35)}
+.btn-old{background:#6b3d14;color:#fff;border-radius:2px;font-family:Georgia,serif;font-weight:700;letter-spacing:.2px}
+.site-foot{text-align:center;padding:10px 16px 24px;font:13px/1.45 Poppins,system-ui,sans-serif;opacity:.85}
+
+.mini{container-type:inline-size;container-name:mini}
+@container mini (max-width:420px){
+  .mini-new .hero{grid-template-columns:1fr;padding:10px}
+  .mini-new .hero-im{display:none}
+  .mini-new .hero h1{font-size:18px!important}
+  .mini-old header h1{font-size:18px!important}
+}
+@media (max-width:700px){
+  .demo-note nav .full{display:none}
+  .btn{min-width:0;width:100%;max-width:320px}
+  .choices{flex-direction:column;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .lights i,.flake{animation:none!important}
+}
